@@ -58,7 +58,7 @@ interface Props {
   activeTableId: string | null;
   onUpdateSettings: (settings: AppSettings) => void;
   onBack: () => void;
-  onExportBackup: () => void;
+  onExportBackup: () => Promise<void>;
   onImportBackup: () => Promise<number | null>;
   onDeleteAllGames: () => Promise<void>;
   /** Open the invite sheet (short code, plus link and QR for a newcomer). */
@@ -174,10 +174,10 @@ export default function SettingsScreen({
     year: "numeric",
   });
 
-  const exportBackup = () => {
+  const exportBackup = async () => {
     setDataMessage(null);
     try {
-      onExportBackup();
+      await onExportBackup();
     } catch {
       setDataMessage({ type: "error", text: t.settings.backupError });
     }
@@ -532,7 +532,7 @@ export default function SettingsScreen({
         <View style={styles.dataActions}>
           <TouchableOpacity
             style={styles.dataButton}
-            onPress={exportBackup}
+            onPress={() => void exportBackup()}
             disabled={dataBusy}
             accessibilityRole="button"
             accessibilityState={{ disabled: dataBusy }}

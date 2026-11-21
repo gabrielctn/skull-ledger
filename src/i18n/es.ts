@@ -89,14 +89,17 @@ export const es: Strings = {
     title: "Novedades",
     version: (version, date) => `Versión ${version} · ${date}`,
     items: [
-      "Desliza desde el borde de la pantalla para volver atrás.",
-      "Tu mesa ahora indica dónde se guardan las partidas y qué comparten todos sus miembros.",
-      "Los encabezados de Ajustes y Estadísticas permanecen arriba al desplazarte.",
-      "El campo del jugador nuevo queda listo para escribir en cuanto lo añades.",
-      "Las alianzas de Botín aparecen ahora justo encima de las bazas que nadie gana.",
+      "Importa y exporta tus copias de seguridad directamente desde la app de iPhone.",
     ],
     historyTitle: "Versiones anteriores",
     history: {
+      "1.13.2": [
+        "Desliza desde el borde de la pantalla para volver atrás.",
+        "Tu mesa ahora indica dónde se guardan las partidas y qué comparten todos sus miembros.",
+        "Los encabezados de Ajustes y Estadísticas permanecen arriba al desplazarte.",
+        "El campo del jugador nuevo queda listo para escribir en cuanto lo añades.",
+        "Las alianzas de Botín aparecen ahora justo encima de las bazas que nadie gana.",
+      ],
       "1.13.1": [
         "El campo del código de mesa permanece visible mientras lo escribes.",
         "El guion del código de mesa se escribe solo.",

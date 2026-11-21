@@ -87,14 +87,17 @@ export const de: Strings = {
     title: "Neuigkeiten",
     version: (version, date) => `Version ${version} · ${date}`,
     items: [
-      "Wische vom Bildschirmrand, um zurückzugehen.",
-      "Dein Tisch erklärt jetzt, wo Partien gespeichert werden und was alle am Tisch teilen.",
-      "Die Kopfzeilen von Einstellungen und Statistiken bleiben beim Scrollen sauber oben.",
-      "Nach dem Hinzufügen ist das Namensfeld des neuen Spielers sofort bereit.",
-      "Beute-Allianzen stehen jetzt direkt über den Stichen, die niemand gewinnt.",
+      "Importiere und exportiere deine Sicherungen direkt in der iPhone-App.",
     ],
     historyTitle: "Frühere Versionen",
     history: {
+      "1.13.2": [
+        "Wische vom Bildschirmrand, um zurückzugehen.",
+        "Dein Tisch erklärt jetzt, wo Partien gespeichert werden und was alle am Tisch teilen.",
+        "Die Kopfzeilen von Einstellungen und Statistiken bleiben beim Scrollen sauber oben.",
+        "Nach dem Hinzufügen ist das Namensfeld des neuen Spielers sofort bereit.",
+        "Beute-Allianzen stehen jetzt direkt über den Stichen, die niemand gewinnt.",
+      ],
       "1.13.1": [
         "Das Feld für den Tischcode bleibt sichtbar, während du ihn eingibst.",
         "Der Bindestrich im Tischcode wird für dich gesetzt.",

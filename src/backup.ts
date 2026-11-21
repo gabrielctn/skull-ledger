@@ -611,7 +611,7 @@ function utf8ByteLength(value: string): number {
   return bytes;
 }
 
-function assertBackupTextSize(json: string): void {
+export function assertBackupTextSize(json: string): void {
   if (utf8ByteLength(json) > MAX_BACKUP_BYTES) {
     throw new BackupError(
       "too_large",
@@ -783,7 +783,7 @@ export function mergeBackupData(
   };
 }
 
-function defaultBackupFilename(now = new Date()): string {
+export function defaultBackupFilename(now = new Date()): string {
   const date = Number.isNaN(now.getTime())
     ? "backup"
     : now.toISOString().slice(0, 10);

@@ -87,12 +87,11 @@ import {
 import {
   BackupData,
   deduplicateGames,
-  downloadBackupJson,
   mergeBackupData,
   parseBackup,
-  pickBackupJsonFile,
   serializeBackup,
 } from "./src/backup";
+import { openBackupFile, saveBackupFile } from "./src/backupFile";
 import CookieConsentBanner from "./src/components/CookieConsentBanner";
 import JoinTableModal from "./src/components/JoinTableModal";
 import TableInviteModal from "./src/components/TableInviteModal";
@@ -844,8 +843,8 @@ export default function App() {
     pushCloud(gameRef.current, historyRef.current);
   };
 
-  const handleExportBackup = () => {
-    downloadBackupJson(
+  const handleExportBackup = () =>
+    saveBackupFile(
       serializeBackup({
         currentGame: game,
         history: gameHistory,
@@ -853,10 +852,9 @@ export default function App() {
         deletions: deletionsRef.current,
       })
     );
-  };
 
   const handleImportBackup = async (): Promise<number | null> => {
-    const json = await pickBackupJsonFile();
+    const json = await openBackupFile();
     if (json === null) return null;
 
     const imported = parseBackup(json);

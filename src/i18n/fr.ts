@@ -88,14 +88,17 @@ export const fr: Strings = {
     title: "Nouveautés",
     version: (version, date) => `Version ${version} · ${date}`,
     items: [
-      "Balayez depuis le bord de l’écran pour revenir en arrière.",
-      "Votre table indique maintenant où les parties sont enregistrées et ce que tous ses membres partagent.",
-      "Les en-têtes des Réglages et des Statistiques restent bien en place pendant le défilement.",
-      "Le champ du nouveau joueur est prêt à être saisi dès que vous l’ajoutez.",
-      "Les alliances Butin se trouvent maintenant juste au-dessus des plis remportés par personne.",
+      "Importez et exportez vos sauvegardes directement depuis l’app iPhone.",
     ],
     historyTitle: "Versions précédentes",
     history: {
+      "1.13.2": [
+        "Balayez depuis le bord de l’écran pour revenir en arrière.",
+        "Votre table indique maintenant où les parties sont enregistrées et ce que tous ses membres partagent.",
+        "Les en-têtes des Réglages et des Statistiques restent bien en place pendant le défilement.",
+        "Le champ du nouveau joueur est prêt à être saisi dès que vous l’ajoutez.",
+        "Les alliances Butin se trouvent maintenant juste au-dessus des plis remportés par personne.",
+      ],
       "1.13.1": [
         "Le champ du code de table reste visible pendant que vous le saisissez.",
         "Le tiret du code de table s’écrit tout seul.",

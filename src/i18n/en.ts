@@ -92,14 +92,17 @@ export const en: Strings = {
     title: "What's new",
     version: (version, date) => `Version ${version} · ${date}`,
     items: [
-      "Swipe from the edge of the screen to go back.",
-      "Your table now explains where games are saved and what everyone shares.",
-      "Settings and Statistics headers stay neatly at the top while you scroll.",
-      "A new player’s name field is ready to type in as soon as you add them.",
-      "Loot alliances now sit just above tricks nobody won.",
+      "Import and export your backups straight from the iPhone app.",
     ],
     historyTitle: "Previous versions",
     history: {
+      "1.13.2": [
+        "Swipe from the edge of the screen to go back.",
+        "Your table now explains where games are saved and what everyone shares.",
+        "Settings and Statistics headers stay neatly at the top while you scroll.",
+        "A new player’s name field is ready to type in as soon as you add them.",
+        "Loot alliances now sit just above tricks nobody won.",
+      ],
       "1.13.1": [
         "The join code box stays in view while you type it.",
         "The dash in a join code is typed for you.",
