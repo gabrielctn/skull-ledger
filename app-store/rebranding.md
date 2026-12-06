@@ -1,5 +1,7 @@
 # Skull Ledger — App Store revision, 10 September 2026
 
+> Superseded on 6 December 2026 for text metadata: the subtitle, keywords and descriptions may now name the game with an unofficial notice. See `keywords.md`. The visual rules below still apply.
+
 Selected by Gabriel: Skull Ledger. No exact app-name match found in Apple Search API results for the US and France. Exact-phrase web and indexed Google Play searches did not reveal an app of this name. An unrelated Dice of Kalma fan site uses “SKULL LEDGER” as a heading (https://diceofkalmaskulls.com/). This is a limited availability check, not trademark clearance or a guarantee of review approval.
 
 ## Identity

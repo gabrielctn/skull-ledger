@@ -131,10 +131,22 @@ check(
     zh.home.disclaimer.includes("无任何隶属")
 );
 const thirdPartyName = /skull\s*king|grandpa|beck/i;
+// Store text may name the game to say what the app scores, provided it
+// says the app is unofficial. The publisher and card names stay out.
+const publisherOrCards = /grandpa|beck|rascal|greybeard|kraken|tigress|davy jones/i;
+for (const [file, notice] of [
+  ["app-store/description.en-US.txt", /unofficial/i],
+  ["app-store/description.fr-FR.txt", /non officiel/i],
+  ["app-store/review-notes.txt", /unofficial/i],
+] as const) {
+  const text = readFileSync(file, "utf8");
+  check(`${file} names no publisher or card`, !publisherOrCards.test(text));
+  check(
+    `${file} says the app is unofficial wherever it names the game`,
+    !thirdPartyName.test(text) || (notice.test(text) && /affiliat/i.test(text))
+  );
+}
 for (const file of [
-  "app-store/description.en-US.txt",
-  "app-store/description.fr-FR.txt",
-  "app-store/review-notes.txt",
   "web/support.html",
   "web/privacy.html",
 ]) {

@@ -1,6 +1,6 @@
 Gardez les scores. Profitez de la partie.
 
-Skull Ledger rassemble les mises, les plis et les bonus, calcule les scores de chaque manche et conserve l'historique de votre équipage.
+Skull Ledger est un compteur de points non officiel pour les joueurs de Skull King. Il rassemble les mises, les plis et les bonus, calcule les scores de chaque manche et conserve l'historique de votre équipage.
 
 • Notez chaque manche. Saisissez les mises, les plis remportés et les bonus pour voir immédiatement le classement actualisé.
 
@@ -17,3 +17,5 @@ Skull Ledger rassemble les mises, les plis et les bonus, calcule les scores de c
 • Comptez les points hors ligne. Les tables partagées, la sauvegarde cloud et le suivi en direct nécessitent une connexion internet.
 
 Sans inscription, gratuite et sans publicité. Disponible en français, anglais, allemand, espagnol, arabe et chinois simplifié.
+
+Skull Ledger est une application indépendante, sans affiliation avec l'éditeur de Skull King et non approuvée par lui.

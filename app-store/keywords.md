@@ -1,24 +1,36 @@
-# App Store keywords (from 1.13.3)
+# App Store search metadata (from 1.13.3)
 
-Paste into **iOS version → Keywords** for each listing language. Apple allows
-100 characters, comma-separated, no spaces needed after commas.
+Decision of 6 December 2026: the game name may appear in the **text** metadata
+(subtitle, keywords, description) as long as the listing says the app is
+unofficial. The visuals stay clean: no game artwork, card names or the game name
+in the icon or screenshot captions.
+
+Apple's search reads the app name, the subtitle and the keywords field. The
+description is not indexed, so the subtitle does the real work.
+
+## Subtitle (Informations sur l'app, 30 characters max)
+
+| Listing | Subtitle | Length |
+| --- | --- | --- |
+| English (US) | `Skull King score keeper` | 23 |
+| French | `Compteur de points Skull King` | 29 |
+
+## Keywords (iOS version → Keywords, 100 characters max)
 
 | Listing | Keywords | Length |
 | --- | --- | --- |
-| English (US) | `king,score,scorekeeper,card game,tricks,bids,points,tally,pirate,board game,counter,scoreboard` | 94 |
-| French | `king,score,marqueur,jeu de cartes,plis,paris,points,pirate,jeu de société,compteur,classement` | 95 |
+| English (US) | `king,skullking,score,scorekeeper,card game,tricks,bids,points,tally,pirate,counter,scoreboard` | 93 |
+| French | `king,skullking,score,marqueur,jeu de cartes,plis,paris,points,pirate,compteur,classement,feuille` | 96 |
 
-## Why `king` and not `skull king`
+"Skull" comes from the name and "Skull King" from the subtitle, so the keywords
+do not repeat them. `skullking` catches the one-word spelling.
 
-The App Store combines words from the app name with the keywords field. "Skull"
-is already in the name **Skull Ledger**, so the single word `king` lets a
-"skull king" search match without putting the trademarked phrase in the
-metadata.
+## Risk
 
-Do **not** add "skull king", the publisher's name or card names to the keywords,
-subtitle, promotional text or description. The app was rejected under 4.1(a)
-before those were removed (see `rebranding.md`), and Guideline 2.3.7 forbids
-third-party trademarks in keywords.
+The app was rejected once under 4.1(a), and Guideline 2.3.7 forbids
+third-party trademarks in keywords. Many listed score keepers use the name, but
+that does not guarantee review approval. If Apple rejects for this reason, the
+fallback is to move the game name out of the subtitle and keep `king` only.
 
-Keywords can only be changed with a new version submission. Search position is
-never guaranteed; the publisher's own app will likely rank first for the phrase.
+Subtitle and keywords only change with a new version submission. Search
+position is never guaranteed, especially for a recent app with few downloads.

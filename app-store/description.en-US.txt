@@ -1,6 +1,6 @@
 Keep the scores. Enjoy the game.
 
-Skull Ledger keeps bids, tricks and bonus points in one place, calculates each round, and saves your crew's game history.
+Skull Ledger is an unofficial score keeper for Skull King players. It keeps bids, tricks and bonus points in one place, calculates each round, and saves your crew's game history.
 
 • Score every round. Enter bids, tricks won and bonuses, then see the updated standings immediately.
 
@@ -17,3 +17,5 @@ Skull Ledger keeps bids, tricks and bonus points in one place, calculates each r
 • Keep score offline. Shared tables, cloud backup and live following require an internet connection.
 
 No sign-up is required. Free and ad-free. Available in English, French, German, Spanish, Arabic and Simplified Chinese.
+
+Skull Ledger is an independent app, not affiliated with or endorsed by the publisher of Skull King.
