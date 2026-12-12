@@ -213,10 +213,10 @@ deepEq(
   APP_STORE_SCREENSHOT_SHOTS.map((shot) => shot.headline.en),
   [
     "Score every round. We do the math.",
-    "Everyone follows the scores live.",
     "Celebrate the winner.",
+    "Every round, every score.",
+    "See who leads your crew.",
     "Build your crew’s hall of fame.",
-    "One crew. One shared ledger.",
     "Every round saved. Offline. Ad-free.",
   ]
 );
@@ -225,10 +225,10 @@ deepEq(
   APP_STORE_SCREENSHOT_SHOTS.map((shot) => shot.headline.fr),
   [
     "Notez chaque manche. On fait les calculs.",
-    "Tout l’équipage suit les scores en direct.",
     "Célébrez le vainqueur.",
+    "Chaque manche, chaque score.",
+    "Voyez qui mène votre équipage.",
     "Créez le palmarès de votre équipage.",
-    "Un équipage. Un carnet partagé.",
     "Chaque manche sauvegardée. Hors ligne. Sans pub.",
   ]
 );
@@ -374,7 +374,7 @@ check(
   [1, 2, 3, 4].every((round) => isRoundComplete(english.activeGame, round))
 );
 check("active round five is provisional", !isRoundComplete(english.activeGame, 5));
-eq("active round has one Loot alliance", english.activeGame.lootUses[4].length, 1);
+eq("active round records no Loot alliance", (english.activeGame.lootUses?.[4] ?? []).length, 0);
 deepEq("active round five tricks", english.activeGame.players.map((player) => english.activeGame.rounds[4][player.id].tricks), [1, 2, 0, 2]);
 
 section("Greybeard game");

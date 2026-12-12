@@ -46,6 +46,7 @@ output/playwright/
 # Planning docs and marketing assets are kept on disk but out of git.
 docs/superpowers/
 marketing/
+Skull Ledger App Store*/
 
 # Database dumps contain players' game data.
 supabase-backup-*.sql

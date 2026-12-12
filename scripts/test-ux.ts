@@ -5,7 +5,7 @@ import { en } from "../src/i18n/en";
 import { es } from "../src/i18n/es";
 import { fr } from "../src/i18n/fr";
 import { zh } from "../src/i18n/zh";
-import { CURRENT_RELEASE } from "../src/releases";
+import { APP_VERSION, CURRENT_RELEASE } from "../src/releases";
 import { keyboardInsetFromViewport } from "../src/keyboardInset";
 import {
   formatInviteCode,
@@ -163,7 +163,8 @@ check(
 check(
   "release versions stay aligned",
   [packageJson.version, packageLock.version, packageLock.packages[""].version, appConfig.version]
-    .every((version) => version === CURRENT_RELEASE)
+    .every((version) => version === APP_VERSION) &&
+    CURRENT_RELEASE.localeCompare(APP_VERSION, undefined, { numeric: true }) <= 0
 );
 check(
   "the local iOS build number is a positive integer",

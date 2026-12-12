@@ -12,6 +12,9 @@
  * feature, no internals, no rationale. "Join a table with a 6-character code"
  * is a release note; "table_invites RPC with a 15-minute TTL" is not.
  */
+/** Shipped binary/package version (may advance ahead of CURRENT_RELEASE for store-only updates). */
+export const APP_VERSION = "1.13.4";
+
 export const CURRENT_RELEASE = "1.13.3";
 export const CURRENT_RELEASE_DATE = "2026-11-21";
 

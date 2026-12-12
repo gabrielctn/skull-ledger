@@ -38,39 +38,39 @@ export const APP_STORE_SCREENSHOT_SHOTS = [
   },
   {
     index: 2,
-    stem: "02-follow-scores-live",
-    headline: {
-      en: "Everyone follows the scores live.",
-      fr: "Tout l’équipage suit les scores en direct.",
-    },
-    rawSources: ["live-host", "live-spectator"],
-  },
-  {
-    index: 3,
-    stem: "03-crown-the-winner",
+    stem: "02-celebrate-the-winner",
     headline: {
       en: "Celebrate the winner.",
       fr: "Célébrez le vainqueur.",
     },
-    rawSources: ["results-top", "results-details"],
+    rawSources: ["results-top"],
+  },
+  {
+    index: 3,
+    stem: "03-every-round-every-score",
+    headline: {
+      en: "Every round, every score.",
+      fr: "Chaque manche, chaque score.",
+    },
+    rawSources: ["results-details"],
   },
   {
     index: 4,
-    stem: "04-crew-hall-of-fame",
+    stem: "04-crew-leaderboard",
+    headline: {
+      en: "See who leads your crew.",
+      fr: "Voyez qui mène votre équipage.",
+    },
+    rawSources: ["stats-top"],
+  },
+  {
+    index: 5,
+    stem: "05-crew-hall-of-fame",
     headline: {
       en: "Build your crew’s hall of fame.",
       fr: "Créez le palmarès de votre équipage.",
     },
-    rawSources: ["stats-top", "stats-records"],
-  },
-  {
-    index: 5,
-    stem: "05-one-shared-ledger",
-    headline: {
-      en: "One crew. One shared ledger.",
-      fr: "Un équipage. Un carnet partagé.",
-    },
-    rawSources: ["settings-invite"],
+    rawSources: ["stats-records"],
   },
   {
     index: 6,

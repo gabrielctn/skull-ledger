@@ -141,7 +141,8 @@ function finishedGame(index: number): Game {
 }
 
 function activeGame(): Game {
-  const game = createGame(players(), 10, true, false, true);
+  // No card-specific tracking: this screen is the first store screenshot.
+  const game = createGame(players(), 10, false, false, true);
   const trickVectors = [
     [1, 0, 0, 0],
     [0, 1, 1, 0],
@@ -168,13 +169,6 @@ function activeGame(): Game {
     morgan: entry(0, 0, {}, false),
     sam: entry(1, 2, {}, false),
   };
-  game.lootUses[4] = [
-    {
-      id: "app-store-active-loot-r5",
-      playedById: "camille",
-      boundToId: "morgan",
-    },
-  ];
 
   return normalizeUntrustedGame(game, game.id);
 }
