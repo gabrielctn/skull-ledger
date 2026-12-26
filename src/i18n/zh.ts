@@ -83,10 +83,13 @@ export const zh: Strings = {
     title: "更新内容",
     version: (version, date) => `版本 ${version} · ${date}`,
     items: [
-      "现在可以直接在 iPhone 应用中导入和导出备份。",
+      "现在在 iPhone 应用中也能查看每位玩家的得分曲线。",
     ],
     historyTitle: "历史版本",
     history: {
+      "1.13.3": [
+        "现在可以直接在 iPhone 应用中导入和导出备份。",
+      ],
       "1.13.2": [
         "从屏幕边缘滑动即可返回。",
         "你的牌桌现在会说明对局保存在哪里，以及所有成员共享哪些内容。",

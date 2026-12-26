@@ -7,6 +7,7 @@ import {
   createScoreChartFormatters,
   scoreChartSummaries,
 } from "../src/scoreChartSummary";
+import { chartRoundNumbers, scoreChartGeometry } from "../src/scoreChartGeometry";
 import { en } from "../src/i18n/en";
 import { fr } from "../src/i18n/fr";
 import {
@@ -522,6 +523,53 @@ deepEq(
     "Sparse A : Manche 1, total +20 ; Manche 3, total +50",
   ]
 );
+
+const chartInsets = { left: 40, right: 10, top: 10, bottom: 20 };
+const chartOf = (...totals: number[]) => [
+  {
+    playerId: "p",
+    name: "P",
+    points: totals.map((total, index) => ({ roundNumber: index + 1, total })),
+  },
+];
+const mixedChart = scoreChartGeometry(chartOf(-60, 40, 120), 350, 210, chartInsets);
+deepEq(
+  "chart rounds span the plot from edge to edge",
+  [1, 2, 3].map(mixedChart.xForRound),
+  [40, 190, 340]
+);
+check(
+  "chart totals stay inside the plot, higher scores higher up",
+  mixedChart.yForTotal(120) > 10 &&
+    mixedChart.yForTotal(120) < mixedChart.yForTotal(0) &&
+    mixedChart.yForTotal(0) < mixedChart.yForTotal(-60) &&
+    mixedChart.yForTotal(-60) < 190
+);
+deepEq("chart labels both extremes and zero", mixedChart.yTicks, [120, 0, -60]);
+deepEq(
+  "a chart extreme hugging zero gives up its label",
+  scoreChartGeometry(chartOf(-10, 400), 350, 210, chartInsets).yTicks,
+  [400, 0]
+);
+check(
+  "an all-zero chart still has a finite scale",
+  Number.isFinite(
+    scoreChartGeometry(chartOf(0, 0), 350, 210, chartInsets).yForTotal(0)
+  )
+);
+const longChart = scoreChartGeometry(
+  chartOf(...Array.from({ length: 10 }, (_, i) => i * 10)),
+  350,
+  210,
+  chartInsets
+);
+check(
+  "long games thin out round labels but keep the first and last",
+  longChart.xTicks.length === 7 &&
+    longChart.xTicks[0] === 1 &&
+    longChart.xTicks[6] === 10
+);
+deepEq("chart rounds skip unplayed ones", chartRoundNumbers(sparseSeries), [1, 3]);
 
 section("Setup suggestions");
 const suggestionOld = fixtureGame(

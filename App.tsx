@@ -23,6 +23,7 @@ import {
   loadGameDeletions,
   loadGameHistory,
   loadLang,
+  loadReviewPrompt,
   loadSettings,
   loadSupportPrompt,
   loadTableMemberships,
@@ -30,6 +31,7 @@ import {
   saveGame,
   saveGameDeletions,
   saveGameHistory,
+  saveReviewPrompt,
   saveSettings,
   saveSupportPrompt,
   saveTableMemberships,
@@ -49,6 +51,16 @@ import {
   registerFinishedGame,
   shouldShowSupportPrompt,
 } from "./src/support";
+import {
+  markReviewRequested,
+  registerGameForReview,
+  reviewRequestedRecently,
+  shouldRequestReview,
+} from "./src/storeReview";
+import {
+  canRequestStoreReview,
+  requestStoreReview,
+} from "./src/storeReviewSheet";
 import {
   findMembership,
   membershipOwner,
@@ -221,6 +233,7 @@ export default function App() {
   const [pendingAppIntentDestination, setPendingAppIntentDestination] =
     useState<AppIntentDestination | null>(null);
   const [supportPromptPending, setSupportPromptPending] = useState(false);
+  const [reviewPending, setReviewPending] = useState(false);
   const [supportPromptVisible, setSupportPromptVisible] = useState(false);
   const supportPromptRef = useRef<SupportPromptState | null>(null);
   const historyRef = useRef<Game[]>([]);
@@ -920,15 +933,26 @@ export default function App() {
   };
 
   /**
-   * Count the game that just ended and, when it has earned the ask, invite the
-   * crew to fund the App Store listing. Reviewing an old game from history
-   * never triggers this — only a game finishing does.
+   * Count the game that just ended and raise at most one ask: the invitation
+   * to fund the App Store listing, or the store's own rating sheet. Reviewing
+   * an old game from history never triggers this, only a game finishing does.
    */
-  const considerSupportPrompt = async () => {
-    const counted = registerFinishedGame(await loadSupportPrompt());
-    await rememberSupportPrompt(counted);
-    if (shouldShowSupportPrompt(counted, Date.now())) {
+  const considerEndgameAsk = async () => {
+    const support = registerFinishedGame(await loadSupportPrompt());
+    const review = registerGameForReview(await loadReviewPrompt());
+    await rememberSupportPrompt(support);
+    await saveReviewPrompt(review);
+    const now = Date.now();
+    if (
+      shouldShowSupportPrompt(support, now) &&
+      !reviewRequestedRecently(review, now)
+    ) {
       setSupportPromptPending(true);
+    } else if (
+      shouldRequestReview(review, support, now) &&
+      (await canRequestStoreReview())
+    ) {
+      setReviewPending(true);
     }
   };
 
@@ -956,6 +980,21 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [screen, supportPromptPending]);
 
+  /** Same timing as the support ask: after the podium, on the results only. */
+  useEffect(() => {
+    if (!reviewPending) return;
+    if (screen !== "results") {
+      setReviewPending(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      setReviewPending(false);
+      void saveReviewPrompt(markReviewRequested(Date.now()));
+      void requestStoreReview();
+    }, PROMPT_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [screen, reviewPending]);
+
   /**
    * Both answers close the ask for good: someone who opened the donation page
    * has done their part, and someone who declined has said so. The support
@@ -973,7 +1012,7 @@ export default function App() {
     // clear the current slot or launch a rematch from the results screen.
     persist(g, true);
     navigate("results", g.id);
-    void considerSupportPrompt();
+    void considerEndgameAsk();
   };
 
   const handleHome = returnHome;

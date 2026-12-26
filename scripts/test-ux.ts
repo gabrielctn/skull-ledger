@@ -363,8 +363,8 @@ const finishHandler = appSource.slice(
 );
 check(
   "only a game that just ended raises the support ask",
-  finishHandler.includes("void considerSupportPrompt();") &&
-    (appSource.match(/considerSupportPrompt\(\)/g) ?? []).length === 1
+  finishHandler.includes("void considerEndgameAsk();") &&
+    (appSource.match(/considerEndgameAsk\(\)/g) ?? []).length === 1
 );
 check(
   "the support ask is throttled rather than shown after every game",

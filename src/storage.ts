@@ -14,6 +14,11 @@ import {
   SupportPromptState,
   normalizeSupportPrompt,
 } from "./support";
+import {
+  NEW_REVIEW_PROMPT_STATE,
+  ReviewPromptState,
+  normalizeReviewPrompt,
+} from "./storeReview";
 
 const CURRENT_GAME_KEY = "skullking:currentGame";
 const GAME_HISTORY_KEY = "skullking:gameHistory";
@@ -22,6 +27,7 @@ const LANG_KEY = "skullking:lang";
 const SEEN_RELEASE_KEY = "skullking:seenRelease";
 const SETTINGS_KEY = "skullking:settings";
 const SUPPORT_PROMPT_KEY = "skullking:supportPrompt";
+const REVIEW_PROMPT_KEY = "skullking:reviewPrompt";
 
 /** App-wide preferences, as opposed to the per-game options chosen at setup. */
 export interface AppSettings {
@@ -652,5 +658,24 @@ export async function saveSupportPrompt(
     await AsyncStorage.setItem(SUPPORT_PROMPT_KEY, JSON.stringify(state));
   } catch (e) {
     console.warn("Failed to save support prompt state", e);
+  }
+}
+
+/** When this device was last asked to rate the app. */
+export async function loadReviewPrompt(): Promise<ReviewPromptState> {
+  try {
+    const stored = await AsyncStorage.getItem(REVIEW_PROMPT_KEY);
+    return normalizeReviewPrompt(stored ? JSON.parse(stored) : null);
+  } catch (e) {
+    console.warn("Failed to load review prompt state", e);
+    return { ...NEW_REVIEW_PROMPT_STATE };
+  }
+}
+
+export async function saveReviewPrompt(state: ReviewPromptState): Promise<void> {
+  try {
+    await AsyncStorage.setItem(REVIEW_PROMPT_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn("Failed to save review prompt state", e);
   }
 }

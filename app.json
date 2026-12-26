@@ -2,7 +2,7 @@
   "expo": {
     "name": "Skull Ledger",
     "slug": "skull-king-crew-ledger",
-    "version": "1.13.4",
+    "version": "1.13.5",
     "scheme": "skullking",
     "orientation": "default",
     "userInterfaceStyle": "dark",
@@ -16,7 +16,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.gabrielcretin.skullking",
-      "buildNumber": "34",
+      "buildNumber": "35",
       "infoPlist": {
         "CFBundleDisplayName": "Skull Ledger",
         "CFBundleName": "Skull Ledger",

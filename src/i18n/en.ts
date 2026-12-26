@@ -92,10 +92,13 @@ export const en: Strings = {
     title: "What's new",
     version: (version, date) => `Version ${version} · ${date}`,
     items: [
-      "Import and export your backups straight from the iPhone app.",
+      "Follow every player’s score curve in the iPhone app too.",
     ],
     historyTitle: "Previous versions",
     history: {
+      "1.13.3": [
+        "Import and export your backups straight from the iPhone app.",
+      ],
       "1.13.2": [
         "Swipe from the edge of the screen to go back.",
         "Your table now explains where games are saved and what everyone shares.",

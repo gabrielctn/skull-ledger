@@ -13,13 +13,14 @@
  * is a release note; "table_invites RPC with a 15-minute TTL" is not.
  */
 /** Shipped binary/package version (may advance ahead of CURRENT_RELEASE for store-only updates). */
-export const APP_VERSION = "1.13.4";
+export const APP_VERSION = "1.13.5";
 
-export const CURRENT_RELEASE = "1.13.3";
-export const CURRENT_RELEASE_DATE = "2026-11-21";
+export const CURRENT_RELEASE = "1.13.5";
+export const CURRENT_RELEASE_DATE = "2026-12-26";
 
 /** Shipped releases before this one, newest first. */
 export const PAST_RELEASES = [
+  { version: "1.13.3", date: "2026-11-21" },
   { version: "1.13.2", date: "2026-08-13" },
   { version: "1.13.1", date: "2026-08-12" },
   { version: "1.13.0", date: "2026-08-06" },

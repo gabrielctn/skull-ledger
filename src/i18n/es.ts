@@ -89,10 +89,13 @@ export const es: Strings = {
     title: "Novedades",
     version: (version, date) => `Versión ${version} · ${date}`,
     items: [
-      "Importa y exporta tus copias de seguridad directamente desde la app de iPhone.",
+      "Sigue la curva de puntuación de cada jugador también en la app de iPhone.",
     ],
     historyTitle: "Versiones anteriores",
     history: {
+      "1.13.3": [
+        "Importa y exporta tus copias de seguridad directamente desde la app de iPhone.",
+      ],
       "1.13.2": [
         "Desliza desde el borde de la pantalla para volver atrás.",
         "Tu mesa ahora indica dónde se guardan las partidas y qué comparten todos sus miembros.",
