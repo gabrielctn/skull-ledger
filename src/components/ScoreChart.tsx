@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { browserLocale, useI18n } from "../i18n/context";
 import { standings } from "../scoring";
 import { cumulativeScoreSeries } from "../stats";
+import { chartRoundNumbers, scoreChartGeometry } from "../scoreChartGeometry";
 import {
   createScoreChartFormatters,
   scoreChartSummaries,
@@ -23,30 +24,12 @@ const PLOT = {
   bottom: 32,
 } as const;
 
-function distinctRoundTicks(roundNumbers: readonly number[]): number[] {
-  if (roundNumbers.length <= 7) return [...roundNumbers];
-
-  const indexes = new Set<number>([0, roundNumbers.length - 1]);
-  for (let index = 1; index < 6; index += 1) {
-    indexes.add(Math.round((index * (roundNumbers.length - 1)) / 6));
-  }
-  return [...indexes]
-    .sort((a, b) => a - b)
-    .map((index) => roundNumbers[index]);
-}
-
 /** Responsive, dependency-free cumulative score chart for the web app. */
 export default function ScoreChart({ game }: Props) {
   const { t, lang } = useI18n();
   const series = useMemo(() => cumulativeScoreSeries(game), [game]);
 
-  const roundNumbers = useMemo(
-    () =>
-      [...new Set(series.flatMap((player) => player.points.map((p) => p.roundNumber)))].sort(
-        (a, b) => a - b
-      ),
-    [series]
-  );
+  const roundNumbers = useMemo(() => chartRoundNumbers(series), [series]);
   const chartFormatters = useMemo(
     () => createScoreChartFormatters(browserLocale(lang)),
     [lang]
@@ -58,32 +41,15 @@ export default function ScoreChart({ game }: Props) {
 
   if (roundNumbers.length < 2) return null;
 
-  const firstRound = roundNumbers[0];
   const lastRound = roundNumbers[roundNumbers.length - 1];
-  const totals = series.flatMap((player) => player.points.map((point) => point.total));
-  const observedMin = Math.min(0, ...totals);
-  const observedMax = Math.max(0, ...totals);
-  const observedSpan = observedMax - observedMin;
-  const domainPadding = observedSpan === 0 ? 10 : Math.max(5, observedSpan * 0.08);
-  const domainMin = observedMin - domainPadding;
-  const domainMax = observedMax + domainPadding;
-  const domainSpan = domainMax - domainMin;
-  const plotWidth = CHART_WIDTH - PLOT.left - PLOT.right;
-  const plotHeight = CHART_HEIGHT - PLOT.top - PLOT.bottom;
-
-  const xForRound = (roundNumber: number) =>
-    PLOT.left +
-    ((roundNumber - firstRound) / Math.max(1, lastRound - firstRound)) * plotWidth;
-  const yForTotal = (total: number) =>
-    PLOT.top + ((domainMax - total) / domainSpan) * plotHeight;
+  const { plotWidth, plotHeight, xTicks, yTicks, xForRound, yForTotal } =
+    scoreChartGeometry(series, CHART_WIDTH, CHART_HEIGHT, PLOT);
 
   const leader = standings(game, lastRound)[0];
   const ariaLabel = t.stats.chartLabel(
     leader?.player.name ?? "",
     roundNumbers.length
   );
-  const xTicks = distinctRoundTicks(roundNumbers);
-  const yTicks = [...new Set([observedMin, 0, observedMax])].sort((a, b) => b - a);
 
   return (
     <View style={styles.root}>

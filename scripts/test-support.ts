@@ -16,6 +16,17 @@ import {
   registerFinishedGame,
   shouldShowSupportPrompt,
 } from "../src/support";
+import {
+  DAYS_BETWEEN_ASKS,
+  DAYS_BETWEEN_REVIEWS,
+  GAMES_BEFORE_REVIEW,
+  NEW_REVIEW_PROMPT_STATE,
+  markReviewRequested,
+  normalizeReviewPrompt,
+  registerGameForReview,
+  reviewRequestedRecently,
+  shouldRequestReview,
+} from "../src/storeReview";
 
 let passed = 0;
 let failed = 0;
@@ -168,6 +179,74 @@ check(
   Object.keys(normalizeSupportPrompt({ optedOut: true, future: 1 }))
     .sort()
     .join(",") === "finishedSincePrompt,lastPromptAt,optedOut"
+);
+
+console.log("\nApp Store rating sheet");
+const readyForReview = {
+  finishedSincePrompt: GAMES_BEFORE_REVIEW,
+  lastPromptAt: 0,
+};
+check(
+  `the rating sheet waits for ${GAMES_BEFORE_REVIEW} finished games`,
+  !shouldRequestReview(
+    { ...readyForReview, finishedSincePrompt: GAMES_BEFORE_REVIEW - 1 },
+    NEW_SUPPORT_PROMPT_STATE,
+    NOW
+  ) && shouldRequestReview(readyForReview, NEW_SUPPORT_PROMPT_STATE, NOW)
+);
+check(
+  "requests stay within Apple's three a year",
+  Math.ceil(365 / DAYS_BETWEEN_REVIEWS) <= 3
+);
+let reviewState = markReviewRequested(NOW);
+for (let i = 0; i < 20; i++) reviewState = registerGameForReview(reviewState);
+check(
+  "the rating quiet period is respected to the day",
+  !shouldRequestReview(
+    reviewState,
+    NEW_SUPPORT_PROMPT_STATE,
+    NOW + DAYS_BETWEEN_REVIEWS * DAY_MS - 1
+  ) &&
+    shouldRequestReview(
+      reviewState,
+      NEW_SUPPORT_PROMPT_STATE,
+      NOW + DAYS_BETWEEN_REVIEWS * DAY_MS
+    )
+);
+check(
+  "a rating request never follows the support ask too closely",
+  !shouldRequestReview(
+    readyForReview,
+    markSupportPromptShown(NEW_SUPPORT_PROMPT_STATE, NOW),
+    NOW + DAYS_BETWEEN_ASKS * DAY_MS - 1
+  ) &&
+    shouldRequestReview(
+      readyForReview,
+      markSupportPromptShown(NEW_SUPPORT_PROMPT_STATE, NOW),
+      NOW + DAYS_BETWEEN_ASKS * DAY_MS
+    )
+);
+check(
+  "the support ask waits after a rating request, but not before any",
+  reviewRequestedRecently(markReviewRequested(NOW), NOW + DAY_MS) &&
+    !reviewRequestedRecently(
+      markReviewRequested(NOW),
+      NOW + DAYS_BETWEEN_ASKS * DAY_MS
+    ) &&
+    !reviewRequestedRecently(NEW_REVIEW_PROMPT_STATE, NOW)
+);
+check(
+  "declining to donate does not cancel rating requests",
+  shouldRequestReview(
+    readyForReview,
+    markSupportPromptAnswered(NEW_SUPPORT_PROMPT_STATE),
+    NOW
+  )
+);
+check(
+  "corrupt rating records fall back to a fresh count",
+  normalizeReviewPrompt("nonsense").finishedSincePrompt === 0 &&
+    normalizeReviewPrompt({ lastPromptAt: -3 }).lastPromptAt === 0
 );
 
 console.log(`\n${passed} passed, ${failed} failed`);

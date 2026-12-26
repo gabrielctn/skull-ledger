@@ -119,6 +119,10 @@ const appIconSource = readFileSync("src/components/AppIcon.tsx", "utf8");
 const spectatorSource = readFileSync("src/screens/SpectatorScreen.tsx", "utf8");
 const liveShareSource = readFileSync("src/components/ShareLiveModal.tsx", "utf8");
 const scoreChartSource = readFileSync("src/components/ScoreChart.tsx", "utf8");
+const nativeScoreChartSource = readFileSync(
+  "src/components/ScoreChart.native.tsx",
+  "utf8"
+);
 const settingsSource = readFileSync("src/screens/SettingsScreen.tsx", "utf8");
 const appSource = readFileSync("App.tsx", "utf8");
 const appConfig = readFileSync("app.json", "utf8");
@@ -187,6 +191,12 @@ check(
   "web chart legend summaries use a supported labelled group",
   scoreChartSource.includes('role="group"') &&
     scoreChartSource.includes("aria-label={summaries[playerIndex]?.label}")
+);
+check(
+  "the native app draws score curves on the shared scale, never mirrored",
+  nativeScoreChartSource.includes("scoreChartGeometry(series, width") &&
+    nativeScoreChartSource.includes("Math.atan2(dy, dx)") &&
+    nativeScoreChartSource.includes("<LtrView")
 );
 check(
   "web radio and busy semantics use direct ARIA state attributes",

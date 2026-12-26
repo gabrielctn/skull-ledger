@@ -88,10 +88,13 @@ export const fr: Strings = {
     title: "Nouveautés",
     version: (version, date) => `Version ${version} · ${date}`,
     items: [
-      "Importez et exportez vos sauvegardes directement depuis l’app iPhone.",
+      "Suivez les courbes de score de chaque joueur dans l’app iPhone aussi.",
     ],
     historyTitle: "Versions précédentes",
     history: {
+      "1.13.3": [
+        "Importez et exportez vos sauvegardes directement depuis l’app iPhone.",
+      ],
       "1.13.2": [
         "Balayez depuis le bord de l’écran pour revenir en arrière.",
         "Votre table indique maintenant où les parties sont enregistrées et ce que tous ses membres partagent.",
